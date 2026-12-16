@@ -51,7 +51,7 @@ final class PurgeAuditTest extends AbstractFunctionalTestCase
         self::assertSame('Invoice', $row->getTargetType());
         self::assertSame('4242', $row->getTargetId());
         self::assertSame(7, $row->getOrganizationId());
-        self::assertNull($row->getUserId(), 'Une purge planifiée n\'a pas d\'acteur humain.');
+        self::assertNull($row->getUserId(), "Une purge planifiée n'a pas d'acteur humain.");
         self::assertSame(
             ['reason' => 'Retention policy: -3 months'],
             $row->getPayload(),

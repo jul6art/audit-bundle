@@ -72,7 +72,7 @@ final class AuditTrailTest extends AbstractFunctionalTestCase
         self::assertSame('Invoice', $row->getTargetType());
         self::assertSame((string) $invoice->getId(), $row->getTargetId());
         self::assertSame(7, $row->getOrganizationId(), "L'organisation dénormalisée doit être reprise.");
-        self::assertNull($row->getPayload(), 'Une création n\'a pas de diff.');
+        self::assertNull($row->getPayload(), "Une création n'a pas de diff.");
     }
 
     public function testUpdatingLogsTheDiffOfTheChangedFieldsOnly(): void

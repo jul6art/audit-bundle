@@ -37,7 +37,7 @@ final class ActorTest extends AbstractFunctionalTestCase
 
         $row = $this->onlyRow($container);
         self::assertSame(3, $row->getUserId());
-        self::assertNull($row->getImpersonatorId(), 'Une connexion réelle n\'a pas d\'usurpateur.');
+        self::assertNull($row->getImpersonatorId(), "Une connexion réelle n'a pas d'usurpateur.");
     }
 
     public function testAnImpersonationRecordsBothIdentities(): void

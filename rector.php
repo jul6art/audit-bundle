@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector;
 use Rector\Symfony\Symfony80\Rector\Class_\RemoveEraseCredentialsRector;
@@ -22,14 +21,13 @@ return RectorConfig::configure()
         codeQuality: true,
         typeDeclarations: true,
         privatization: true,
-        earlyReturn: true,
+        // codingStyle: since Rector 2.9, earlyReturn is deprecated and its rules live in codeQuality and codingStyle.
+        codingStyle: true,
         symfonyCodeQuality: true,
     )
     ->withAttributesSets(symfony: true, phpunit: true)
     ->withComposerBased(symfony: true, phpunit: true)
     ->withSkip([
-        // Pure helpers are deliberately static: it documents that they touch no state.
-        LocallyCalledStaticMethodToNonStaticRector::class,
         // ⚠️ `eraseCredentials()` left `UserInterface` in Symfony 8, and Rector reasons on the version
         // installed locally: both rules remove it from the test user. It is still declared by the
         // interface on 7.4, where the class would turn abstract and fail to load — the `lowest deps`
