@@ -237,6 +237,17 @@ purged line, naming the entity, its id, its organisation and the interval that c
 matters more than it looks: retention deletes for good, and the trail is the only remaining
 evidence the data existed.
 
+**A bulk policy leaves one row per organisation** (since 3.4), not one per line. `bulk: true` is for the
+tables a machine fills — measures, positions, tokens —, where a row per line made the trail grow as fast as
+the table shrank, and the purge last longer with the square of their number. The row has no target id; its
+payload tells how many lines went, the first and the last:
+
+```json
+{"reason": "Retention policy: -30 days", "count": 20000, "first": 1, "last": 20000}
+```
+
+It is written when the command ends, and every 10,000 lines before that.
+
 Configuration
 -------------
 

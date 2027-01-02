@@ -157,6 +157,11 @@ class AuditExtension extends Extension implements PrependExtensionInterface
             ->addTag('kernel.event_listener', [
                 'event' => EntityPurgedEvent::NAME,
                 'method' => 'onEntityPurged',
+            ])
+            // The name rather than `ConsoleEvents::TERMINATE`: symfony/console is not required, only suggested by the purge.
+            ->addTag('kernel.event_listener', [
+                'event' => 'console.terminate',
+                'method' => 'onConsoleTerminate',
             ]);
     }
 
